@@ -1,5 +1,5 @@
 /* Service worker: cho phép app chạy offline sau lần mở đầu tiên. */
-const CACHE = 'english-garden-v10';
+const CACHE = 'english-garden-v11';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './vendor/speech-sdk.min.js'];
 
 self.addEventListener('install', e => {

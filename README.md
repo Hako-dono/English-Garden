@@ -9,6 +9,7 @@ Web app học tiếng Anh cho học sinh tiểu học (lớp 1–5), cá nhân h
 - **Khoảng 270 từ vựng / 30 chủ đề (có Rau củ, Côn trùng, Khu vườn, Các mùa, Một ngày của bé, Nhạc cụ, Cung hoàng đạo, Chòm sao). Lộ trình tự mở chủ đề lớp trên khi bé đã học hết**, mỗi từ có phiên âm IPA và cách tách âm tiết. Mỗi chủ đề có 3–4 mẫu câu kèm nghĩa tiếng Việt.
 - **14 truyện ngắn có tranh minh hoạ động**, bé là nhân vật chính. Bé chạm vào từ để nghe và xem nghĩa, cuối truyện có câu hỏi đọc hiểu.
 - **Luyện nói (Listen & Repeat)**: bé nghe mẫu rồi đọc lại từ hoặc câu. App chấm từng từ, tô xanh/đỏ, cho điểm 1–3 sao và cho bé nghe lại giọng mình. Trong truyện cũng có nút “🎤 Đọc theo” cho từng trang.
+- **💬 Trò chuyện cùng bố mẹ**: 9 đoạn hội thoại theo một ngày đi học (thức dậy → đi ngủ). Người lớn và bé cùng đóng vai trên một màn hình, bé chọn câu trả lời, được chấm phát âm; có nút Đổi vai để bé tập hỏi.
 - **🌻 Khu vườn của bé**: mỗi từ đã học là một cây; thuộc từ thì cây nở hoa, nhớ chắc thì thành cây to, đến hạn ôn thì cây khát nước – bấm “Tưới cây” để ôn.
 - **🫧 Bắn bong bóng**: trò chơi 60 giây, nghe từ rồi chạm đúng bong bóng, có combo và kỷ lục.
 - **Trò chơi lật thẻ, sao, sticker, chuỗi ngày học.**

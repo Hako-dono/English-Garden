@@ -293,6 +293,35 @@ button.kpi:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .me-btn .pen{font-size:.85rem;opacity:.55}
 button.avatar{cursor:pointer}
 .linkbtn{font-weight:800;color:var(--teal-d);text-decoration:underline;text-underline-offset:3px}
+/* talk */
+.talklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tnum{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:.85rem;display:grid;place-items:center;flex:none}
+.talkstage{aspect-ratio:16/6!important;margin:4px auto 12px}
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.tb{display:flex;gap:8px;align-items:flex-end;max-width:88%}
+.tb.right{align-self:flex-end;flex-direction:row-reverse}
+.tav{font-size:1.8rem;line-height:1;flex:none}
+.tbody{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 12px}
+.tb.left .tbody{border-bottom-left-radius:4px}
+.tb.right .tbody{background:#EAF7F4;border-color:#C9EBE3;border-bottom-right-radius:4px}
+.tbody small{font-weight:800;color:var(--muted);font-size:.75rem}.tbody small i{font-weight:700}
+.ten{font-family:'Baloo 2';font-size:1.15rem;font-weight:600;line-height:1.3}
+.tvi{color:var(--teal-d);font-weight:700;font-size:.9rem}
+.tsay{font-size:.85rem;opacity:.7;margin-left:2px}
+.tturn{text-align:center;border-width:3px}
+.tturn.kid{border-color:#BFE8E0;background:#F4FCFA}
+.tturn.adult{border-color:#FFE0C9;background:#FFF9F3}
+.twho{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;margin-bottom:6px}
+.twho .tav{font-size:2.2rem}
+.tprompt{font-weight:800;color:var(--muted);margin:4px 0 10px}
+.tchoices{display:grid;gap:8px;max-width:560px;margin:0 auto}
+.tchoice{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 var(--line)}
+.tchoice:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.tchoice span{grid-row:1/3;font-size:1.9rem;align-self:center;text-align:center}
+.tchoice b{font-family:'Baloo 2';font-size:1.15rem}
+.tchoice small{color:var(--teal-d);font-weight:700}
+.tmore{text-align:left;background:#fff;border:2px dashed var(--line-d);border-radius:16px;padding:10px 14px;margin:12px auto 0;max-width:560px}
+.tmrow{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
 /* azure */
 .sw.mid,.tw.mid{color:#8A5A00;background:#FFF3C9}
 .azbadge{display:inline-block;margin:14px 0 0;background:#EEF5FF;color:var(--sky-d);border-radius:99px;padding:3px 12px;font-weight:800;font-size:.85rem}
@@ -1099,6 +1128,7 @@ function vHome(){
   <h2 class="sec-title">🎮 Chơi mà học</h2>
   <div class="games">
     <button class="game t1" data-act="topics"><span class="ico">📚</span><b>Chủ đề</b><span>Xem thẻ từ theo chủ đề</span></button>
+    <button class="game t4" data-act="talks"><span class="ico">💬</span><b>Trò chuyện cùng ${esc(cap1(talkWho().vi))}</b><span>Cùng nói tiếng Anh về một ngày đi học</span></button>
     <button class="game t2" data-act="garden"><span class="ico">🌻</span><b>Khu vườn</b><span>Từ đã thuộc nở thành hoa</span></button>
     <button class="game t3" data-act="bubble"><span class="ico">🫧</span><b>Bắn bong bóng</b><span>Nghe nhanh, chạm đúng!${S.bubbleBest?` Kỷ lục ${S.bubbleBest}`:''}</span></button>
     <button class="game t5" data-act="stories"><span class="ico">📖</span><b>Truyện ngắn</b><span>${esc(p.name)} là nhân vật chính</span></button>
@@ -1283,6 +1313,7 @@ function vParent(){
     <div class="kpi"><small>Đúng ngay lần đầu (7 ngày)</small><b>${acc7===null?'—':acc7+'%'}</b><small>${c7} đúng · ${x7} sai</small></div>
     <div class="kpi"><small>Thời gian học (7 ngày)</small><b>${Math.round(sec7/60)} phút</b><small>mục tiêu ${GOALS[p.goal].min} phút/ngày</small></div>
     <div class="kpi"><small>Luyện nói (7 ngày)</small><b>🎤 ${days.reduce((a,x)=>a+(x.d.sp||0),0)} câu</b><small>${(()=>{const n=days.reduce((a,x)=>a+(x.d.sp||0),0),t=days.reduce((a,x)=>a+(x.d.sps||0),0);return n?'điểm phát âm TB '+Math.round(t/n)+'%':'chưa luyện';})()}</small></div>
+    <div class="kpi"><small>Trò chuyện cùng bố mẹ</small><b>💬 ${Object.values(S.talks||{}).reduce((a,r)=>a+r.done,0)} lượt</b><small>${Object.keys(S.talks||{}).length}/${TALKS.length} bài đã luyện</small></div>
     <div class="kpi"><small>Truyện đã đọc</small><b>📖 ${Object.keys(S.stories||{}).length}<span class="muted" style="font-size:1rem"> / ${STORIES.length}</span></b><small>đúng ${Object.values(S.stories||{}).reduce((a,r)=>a+r.best,0)} câu đọc hiểu</small></div>
     <div class="kpi"><small>Chuỗi ngày học</small><b>🔥 ${streakNow()}</b><small>⭐ ${S.stars} sao · ${S.stickers.length} sticker</small></div>
   </div>
@@ -1304,6 +1335,7 @@ function vParent(){
       <li>Dạng bài với câu: nghe cả câu rồi chọn hình (mọi lớp), chọn nghĩa đúng của câu (từ lớp 2), điền từ vào chỗ trống (từ lớp 3).</li>
       <li>Chấm phát âm chuyên sâu (tuỳ chọn, cần khoá Azure): chấm đến từng âm vị, trôi chảy, đầy đủ, ngữ điệu, kèm mẹo sửa lỗi hay gặp của người Việt.</li>
       <li>Luyện nói (Listen &amp; Repeat): bé nghe mẫu, đọc lại; app chấm từng từ (bỏ qua tên bé và lỗi a/an/the), tô xanh/đỏ và cho nghe lại giọng bé. Để chấm điểm, Chrome/Edge gửi giọng nói tới dịch vụ nhận dạng của Google/Microsoft; app không lưu bản ghi âm, bản ghi chỉ nằm tạm trên máy trong lúc luyện.</li>
+      <li>Trò chuyện cùng bố mẹ: 9 đoạn hội thoại theo một ngày đi học. Người lớn và bé cùng đóng vai, bé được chọn câu trả lời, có thể đổi vai để bé tập đặt câu hỏi.</li>
       <li>Lộ trình tự mở rộng: khi bé đã gặp hết từ trong lộ trình hiện tại, app tự mở thêm chủ đề của lớp kế tiếp để bé không bị hết bài.</li>
       <li>Đánh vần có phiên âm IPA, số chữ cái, số âm tiết; ô chữ được tách theo âm tiết; có nút nghe đánh vần từng chữ cái.</li>
       <li>Ôn tập ngắt quãng: từ trả lời đúng sẽ giãn lịch ôn 1 → 2 → 4 → 7 → 14 ngày; trả lời sai thì quay lại sớm hơn.</li>
@@ -1762,6 +1794,193 @@ function vAzCard(){
   </div>`;
 }
 
+/* ================== TRÒ CHUYỆN CÙNG BỐ MẸ ==================
+   P = người lớn, C = con. Lựa chọn: [emoji, EN, VI, (phản hồi EN, phản hồi VI)]
+   {N}=tên bé {M}=Mum/Dad/... {Mvi}=mẹ/bố/... {MviCap}=Mẹ/Bố/... */
+const TALK_WHO={mum:{en:'Mum',vi:'mẹ',e:'👩'},dad:{en:'Dad',vi:'bố',e:'👨'},grandma:{en:'Grandma',vi:'bà',e:'👵'},grandpa:{en:'Grandpa',vi:'ông',e:'👴'}};
+const TALKS=[
+ {id:'morning',time:'6:30',title:'Good morning!',vi:'Chào buổi sáng',icon:'🌅',scene:'home',lv:1,
+  tip:'Dùng đúng thứ trong tuần của hôm nay. Nói chậm, rõ, và để con tự chọn câu trả lời thật với mình.',
+  lines:[['P',"Good morning, {N}! It's time to wake up.","Chào buổi sáng {N}! Đến giờ dậy rồi con."],
+   ['C',"Good morning, {M}!","Con chào {Mvi} ạ!"],
+   ['P',"Did you sleep well?","Đêm qua con ngủ có ngon không?"],
+   ['C',[["😊","Yes, I did.","Dạ có ạ.","Great! You look happy today.","Tuyệt! Hôm nay trông con vui ghê."],["😴","No, I'm still sleepy.","Dạ không, con vẫn buồn ngủ.","Oh dear! Let's wash your face.","Ôi chao! Đi rửa mặt cho tỉnh nào."]]],
+   ['P',"Go and brush your teeth, please.","Con đi đánh răng nhé."],
+   ['C',"Okay, {M}!","Vâng ạ!"],
+   ['P',"What day is it today?","Hôm nay là thứ mấy nhỉ?"],
+   ['C',[["📅","It's Monday.","Hôm nay là thứ Hai."],["📅","It's Tuesday.","Hôm nay là thứ Ba."],["📅","It's Wednesday.","Hôm nay là thứ Tư."],["📅","It's Thursday.","Hôm nay là thứ Năm."],["📅","It's Friday.","Hôm nay là thứ Sáu."]]],
+   ['P',"Good job! Let's get ready for school.","Giỏi lắm! Chuẩn bị đi học thôi."]],
+  more:[["What did you dream about?","Con mơ thấy gì thế?"],["What's the weather like today?","Hôm nay thời tiết thế nào?"]]},
+ {id:'breakfast',time:'6:45',title:'Breakfast time',vi:'Bữa sáng',icon:'🥣',scene:'kitchen',lv:1,
+  tip:'Nếu con chọn món khác với bữa sáng thật, hãy hỏi lại: "What do you really have today?"',
+  lines:[['P',"Breakfast is ready! Come and eat, {N}.","Bữa sáng xong rồi! Ra ăn thôi {N}."],
+   ['C',"Yummy! What's for breakfast?","Ngon quá! Sáng nay ăn gì ạ?"],
+   ['P',"What would you like? Bread, noodles or rice?","Con muốn ăn gì? Bánh mì, mì hay cơm?"],
+   ['C',[["🍞","I'd like some bread, please.","Con muốn ăn bánh mì ạ."],["🍜","I'd like noodles, please.","Con muốn ăn mì ạ."],["🍚","I'd like rice and an egg, please.","Con muốn ăn cơm với trứng ạ."]]],
+   ['P',"Here you are. Would you like milk or juice?","Của con đây. Con uống sữa hay nước ép?"],
+   ['C',[["🥛","Milk, please.","Cho con sữa ạ."],["🧃","Juice, please.","Cho con nước ép ạ."]]],
+   ['P',"Eat slowly, {N}. Is it good?","Ăn từ từ thôi {N}. Có ngon không con?"],
+   ['C',[["😋","Yes, it's delicious! Thank you, {M}.","Dạ ngon lắm ạ! Con cảm ơn {Mvi}."],["🙂","It's okay. Thank you, {M}.","Dạ cũng được ạ. Con cảm ơn {Mvi}."]]],
+   ['P',"You're welcome. Hurry up, it's almost seven!","Không có gì. Nhanh lên con, sắp bảy giờ rồi!"]],
+  more:[["Do you want some more?","Con có muốn ăn thêm không?"],["What's your favourite breakfast?","Bữa sáng con thích nhất là gì?"]]},
+ {id:'getready',time:'7:00',title:'Ready for school',vi:'Chuẩn bị đi học',icon:'🎒',scene:'home',lv:2,
+  tip:'Làm thật cùng con: cầm từng đồ vật lên khi nói tên tiếng Anh của nó (book, pencil case, water bottle).',
+  lines:[['P',"Is your school bag ready?","Cặp sách của con chuẩn bị xong chưa?"],
+   ['C',[["✅","Yes, it is.","Dạ xong rồi ạ."],["❌","Not yet. Wait a minute!","Dạ chưa ạ. Đợi con một chút!","Okay, quickly please!","Được rồi, nhanh lên nhé!"]]],
+   ['P',"Do you have your books and your pencil case?","Con có mang sách và hộp bút chưa?"],
+   ['C',"Yes, I have my books and my pencil case.","Dạ rồi, con có sách và hộp bút rồi ạ."],
+   ['P',"Don't forget your water bottle.","Đừng quên bình nước của con nhé."],
+   ['C',"Thank you, {M}. Where is it?","Con cảm ơn {Mvi}. Nó ở đâu ạ?"],
+   ['P',"It's on the table. Look outside. What's the weather like?","Nó ở trên bàn đấy. Nhìn ra ngoài xem, thời tiết thế nào?"],
+   ['C',[["☀️","It's sunny.","Trời nắng ạ.","Wear your cap, then.","Vậy con đội mũ vào nhé."],["🌧️","It's rainy.","Trời mưa ạ.","Take your raincoat, then.","Vậy con mang áo mưa nhé."],["🥶","It's cold.","Trời lạnh ạ.","Put on your jacket, then.","Vậy con mặc áo khoác vào nhé."]]],
+   ['C',"I'm ready! Let's go!","Con xong rồi! Đi thôi ạ!"]],
+  more:[["Did you put your homework in your bag?","Con đã cho bài tập vào cặp chưa?"],["What do you need today?","Hôm nay con cần mang gì?"]]},
+ {id:'goschool',time:'7:15',title:'On the way to school',vi:'Trên đường đến trường',icon:'🏫',scene:'street',lv:2,
+  tip:'Có thể luyện ngay trên đường đi học thật. Hỏi về thời khoá biểu thật của con hôm nay.',
+  lines:[['P',"How do we go to school today?","Hôm nay mình đi học bằng gì nhỉ?"],
+   ['C',[["🏍️","By motorbike.","Bằng xe máy ạ."],["🚗","By car.","Bằng ô tô ạ."],["🚲","By bike.","Bằng xe đạp ạ."],["🚶","We walk.","Mình đi bộ ạ."]]],
+   ['P',"What lessons do you have today?","Hôm nay con có những môn gì?"],
+   ['C',[["🔤","I have English and Maths.","Con có tiếng Anh và Toán ạ."],["🎨","I have Art and Vietnamese.","Con có Mĩ thuật và tiếng Việt ạ."],["⚽","I have PE and Music.","Con có Thể dục và Âm nhạc ạ."]]],
+   ['P',"Which lesson do you like best?","Con thích môn nào nhất?"],
+   ['C',[["🔤","I like English best.","Con thích tiếng Anh nhất."],["➗","I like Maths best.","Con thích Toán nhất."],["🎨","I like Art best.","Con thích Mĩ thuật nhất."],["⚽","I like PE best.","Con thích Thể dục nhất."]]],
+   ['P',"Here we are. Have a nice day, {N}!","Đến nơi rồi. Chúc con một ngày vui vẻ, {N}!"],
+   ['C',"Thank you! Goodbye, {M}! See you later!","Con cảm ơn! Tạm biệt {Mvi}! Hẹn gặp lại ạ!"],
+   ['P',"Goodbye! Be a good student!","Tạm biệt con! Ngoan và chăm học nhé!"]],
+  more:[["Who is your best friend in class?","Bạn thân nhất trong lớp của con là ai?"],["What time does school finish?","Mấy giờ con tan học?"]]},
+ {id:'lunch',time:'11:30',title:'Lunch at school',vi:'Bữa trưa ở trường',icon:'🍱',scene:'kitchen',lv:1,
+  tip:'Hỏi bài này khi đón con hoặc lúc chiều về. Khen con khi con kể được bằng tiếng Anh, kể cả khi chưa đúng hết.',
+  lines:[['P',"What did you have for lunch at school?","Trưa nay ở trường con ăn gì?"],
+   ['C',[["🍚","I had rice, fish and soup.","Con ăn cơm, cá và canh ạ."],["🍗","I had rice and chicken.","Con ăn cơm với thịt gà ạ."],["🍜","I had noodles.","Con ăn mì ạ."]]],
+   ['P',"Was it good?","Có ngon không con?"],
+   ['C',[["😋","Yes, it was yummy!","Dạ ngon lắm ạ!"],["😐","It was okay.","Cũng được ạ."]]],
+   ['P',"Did you eat it all?","Con có ăn hết không?"],
+   ['C',[["✅","Yes, I did. I was very hungry!","Dạ có, con đói lắm ạ!","Good job!","Giỏi lắm!"],["🙈","No, I didn't. It was too much.","Dạ không, nhiều quá ạ.","That's okay. Try a little more tomorrow.","Không sao. Mai con cố ăn thêm chút nhé."]]],
+   ['P',"Did you have a nap after lunch?","Ăn trưa xong con có ngủ trưa không?"],
+   ['C',[["😴","Yes, I slept for one hour.","Dạ có, con ngủ một tiếng ạ."],["🙃","No, I couldn't sleep.","Dạ không, con không ngủ được ạ."]]]],
+  more:[["What do you want for lunch tomorrow?","Mai con muốn ăn trưa món gì?"]]},
+ {id:'afterschool',time:'16:30',title:'How was school?',vi:'Hôm nay đi học thế nào?',icon:'🏡',scene:'street',lv:2,
+  tip:'Đây là bài quan trọng nhất. Sau khi xong, hãy hỏi thêm về ngày thật của con bằng các câu ở mục "Nói thêm".',
+  lines:[['P',"Hi, {N}! How was school today?","Chào con! Hôm nay đi học thế nào?"],
+   ['C',[["🤩","It was great!","Tuyệt lắm ạ!","That's wonderful!","Tuyệt vời quá!"],["🙂","It was okay.","Cũng bình thường ạ.","I see.","{MviCap} hiểu rồi."],["😫","I'm a bit tired.","Con hơi mệt ạ.","Poor you! Let's have a rest.","Thương con! Nghỉ ngơi chút nhé."]]],
+   ['P',"What did you learn today?","Hôm nay con học được gì?"],
+   ['C',[["🔤","I learned some new English words.","Con học vài từ tiếng Anh mới ạ."],["➕","I learned to add numbers.","Con học cộng số ạ."],["📖","I read a story in Vietnamese.","Con đọc một câu chuyện tiếng Việt ạ."],["🎵","I learned a new song.","Con học một bài hát mới ạ."]]],
+   ['P',"Great! Can you tell me more?","Giỏi quá! Kể thêm cho {Mvi} nghe được không?"],
+   ['C',"Sure! It was fun.","Dạ được ạ! Vui lắm ạ."],
+   ['P',"Who did you play with at break time?","Giờ ra chơi con chơi với ai?"],
+   ['C',[["👫","I played with my friends.","Con chơi với các bạn ạ."],["⚽","I played football with my classmates.","Con đá bóng với các bạn cùng lớp ạ."],["📚","I read books in the library.","Con đọc sách ở thư viện ạ."]]],
+   ['P',"Did your teacher say anything nice?","Hôm nay cô giáo có khen con không?"],
+   ['C',[["⭐","Yes! She said, 'Good job!'","Có ạ! Cô nói: 'Giỏi lắm!'","I'm so proud of you!","{MviCap} rất tự hào về con!"],["🙂","No, not today.","Hôm nay thì không ạ.","That's okay. Tomorrow is a new day!","Không sao. Mai lại là một ngày mới!"]]]],
+  more:[["What was the best part of your day?","Điều vui nhất hôm nay của con là gì?"],["Was anything difficult today?","Hôm nay có gì khó không con?"],["Did you help anyone today?","Hôm nay con có giúp ai không?"]]},
+ {id:'homework',time:'17:30',title:'Homework time',vi:'Giờ làm bài tập',icon:'📝',scene:'home',lv:2,
+  tip:'Nếu con làm bài thật, hãy dùng chính các câu này trong lúc học: "Do you need any help?", "Let me check."',
+  lines:[['P',"Do you have any homework today?","Hôm nay con có bài tập về nhà không?"],
+   ['C',[["📝","Yes, I have Maths homework.","Dạ có, con có bài tập Toán ạ."],["🔤","Yes, I have English homework.","Dạ có, con có bài tập tiếng Anh ạ."],["🎉","No, I don't!","Dạ không ạ!","Lucky you! Let's read a book, then.","Sướng nhé! Vậy mình đọc sách nào."]]],
+   ['P',"Do you need any help?","Con có cần {Mvi} giúp không?"],
+   ['C',[["🙋","Yes, please. This question is hard.","Dạ có ạ. Câu này khó quá.","Let's do it together.","Mình cùng làm nhé."],["💪","No, thanks. I can do it.","Dạ không ạ. Con tự làm được.","Great! I'm proud of you.","Tuyệt! {MviCap} tự hào về con."]]],
+   ['P',"Finished? Let me check.","Xong chưa? Để {Mvi} xem nào."],
+   ['C',"Here you are, {M}.","Đây ạ, {Mvi} xem đi ạ."],
+   ['P',"Well done! Now you can play.","Giỏi lắm! Giờ con đi chơi được rồi."],
+   ['C',[["🎮","Can I play games for twenty minutes?","Con chơi điện tử hai mươi phút được không ạ?","Okay, just twenty minutes.","Được, chỉ hai mươi phút thôi nhé."],["🚲","Can I ride my bike outside?","Con ra ngoài đạp xe được không ạ?","Yes, but be careful!","Được, nhưng cẩn thận nhé!"],["🎨","Can I draw a picture?","Con vẽ tranh được không ạ?","Of course! Draw something beautiful.","Tất nhiên rồi! Vẽ gì đó thật đẹp nhé."]]]],
+  more:[["Which subject is easy for you?","Môn nào dễ với con?"],["Which subject is difficult?","Môn nào khó với con?"]]},
+ {id:'dinner',time:'19:00',title:'Dinner together',vi:'Bữa tối cả nhà',icon:'🍛',scene:'kitchen',lv:2,
+  tip:'Cả nhà cùng tham gia càng vui. Có thể để con hỏi lại người lớn: "What was the best part of your day?"',
+  lines:[['P',"{N}, can you help me set the table?","{N} ơi, giúp {Mvi} dọn bàn ăn được không?"],
+   ['C',"Yes, of course!","Dạ được ạ!"],
+   ['P',"Please put the bowls and chopsticks on the table.","Con đặt bát và đũa lên bàn nhé."],
+   ['C',"Okay. It smells good! What's for dinner?","Vâng ạ. Thơm quá! Tối nay ăn gì ạ?"],
+   ['P',"We have rice, fish, vegetables and soup.","Nhà mình có cơm, cá, rau và canh."],
+   ['C',[["😋","Yummy! I love fish.","Ngon quá! Con thích cá lắm."],["🥦","I don't like vegetables very much.","Con không thích rau lắm ạ.","Vegetables make you strong. Try some!","Ăn rau mới khoẻ. Con thử một ít nhé!"]]],
+   ['P',"What was the best part of your day?","Hôm nay điều gì vui nhất với con?"],
+   ['C',[["⚽","Playing with my friends.","Được chơi với các bạn ạ."],["🔤","My English lesson.","Tiết tiếng Anh ạ."],["🏠","Coming home to see you!","Được về nhà gặp {Mvi} ạ!","Aww, I love you too!","Ôi, {Mvi} cũng thương con!"]]]],
+  more:[["What will you do tomorrow?","Mai con sẽ làm gì?"],["Can you pass me the rice, please?","Con đưa giúp {Mvi} bát cơm được không?"]]},
+ {id:'bedtime',time:'21:00',title:'Bedtime',vi:'Giờ đi ngủ',icon:'🌙',scene:'night',lv:1,
+  tip:'Kết thúc ngày bằng tiếng Anh nhẹ nhàng. Có thể đọc cùng con một truyện ngắn trong mục Truyện.',
+  lines:[['P',"It's nine o'clock. Time for bed, {N}.","Chín giờ rồi. Đến giờ đi ngủ rồi {N}."],
+   ['C',[["🙏","Five more minutes, please!","Cho con thêm năm phút nữa thôi ạ!","Okay, five minutes. Then bed!","Được, năm phút thôi. Rồi đi ngủ nhé!"],["😴","Okay, I'm sleepy.","Vâng, con buồn ngủ rồi ạ."]]],
+   ['P',"Did you brush your teeth?","Con đánh răng chưa?"],
+   ['C',"Yes, I did.","Dạ rồi ạ."],
+   ['P',"Which story would you like tonight?","Tối nay con muốn nghe truyện gì?"],
+   ['C',[["🐉","A story about a dragon, please.","Truyện về chú rồng ạ."],["🚀","A story about space, please.","Truyện về vũ trụ ạ."],["🐱","A story about a cat, please.","Truyện về chú mèo ạ."]]],
+   ['P',"Okay. Good night, {N}. I love you.","Được rồi. Chúc con ngủ ngon. {MviCap} yêu con."],
+   ['C',"Good night, {M}. I love you too!","Chúc {Mvi} ngủ ngon. Con cũng yêu {Mvi}!"]],
+  more:[["What are you thankful for today?","Hôm nay con thấy biết ơn điều gì?"],["What will you dream about?","Tối nay con sẽ mơ về điều gì?"]]}
+];
+function talkWho(){return TALK_WHO[S.talkWho]||TALK_WHO.mum;}
+function fT(s){
+  const w=talkWho(),kid=P().name,sw=SES&&SES.swap;
+  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+  const N=sw?w.en:kid,M=sw?kid:w.en,Mvi=sw?kid:w.vi,MviCap=sw?kid:cap(w.vi);
+  return s.replace(/\{N\}/g,N).replace(/\{MviCap\}/g,MviCap).replace(/\{Mvi\}/g,Mvi).replace(/\{M\}/g,M);
+}
+function talkActor(who){return (SES.swap?(who==='P'?'kid':'adult'):(who==='P'?'adult':'kid'));}
+function startTalk(id,swap){
+  const t=TALKS.find(x=>x.id===id);
+  const flow=t.lines.map(l=>Array.isArray(l[1])?{who:l[0],ch:l[1]}:{who:l[0],en:l[1],vi:l[2]});
+  SES=newSession({mode:'talk',tid:id,flow,ti:0,swap:!!swap,kidLines:0,spk:null,tok:0,done:false});go('talk');
+}
+function talkBubble(it,k){
+  const actor=talkActor(it.who),w=talkWho(),p=P();
+  const av=actor==='kid'?p.avatar:w.e,nm=actor==='kid'?p.name:cap1(w.vi);
+  return `<div class="tb ${it.who==='P'?'left':'right'}"><span class="tav">${av}</span><div class="tbody"><small>${esc(nm)}${SES.swap?' <i>(đóng vai '+(it.who==='P'?cap1(w.vi):esc(p.name))+')</i>':''}</small>
+    <div class="ten">${esc(fT(it.en))} <button class="tsay" data-act="tsay" data-arg="${k}" aria-label="Nghe">🔊</button></div>${p.showVi?`<div class="tvi">${esc(fT(it.vi))}</div>`:''}</div></div>`;
+}
+const cap1=x=>x.charAt(0).toUpperCase()+x.slice(1);
+function vTalks(){
+  const p=P(),w=talkWho();
+  return `${header(true)}<h1 style="margin-bottom:4px">💬 Trò chuyện cùng ${esc(cap1(w.vi))}</h1>
+  <p class="muted" style="font-weight:700;margin-bottom:10px">Bố mẹ và ${esc(p.name)} cùng đóng vai, nói chuyện bằng tiếng Anh theo một ngày đi học, từ lúc thức dậy đến giờ đi ngủ. Mỗi người đọc phần của mình; ${esc(p.name)} được chọn câu trả lời và được chấm phát âm.</p>
+  <div class="row" style="gap:8px;margin-bottom:14px"><b style="font-size:.95rem">Người lớn cùng luyện:</b>${Object.entries(TALK_WHO).map(([k,v])=>`<button class="pill ${S.talkWho===k||(!S.talkWho&&k==='mum')?'on':''}" data-act="talkWho" data-arg="${k}">${v.e} ${cap1(v.vi)}</button>`).join('')}</div>
+  <div class="talklist">${TALKS.map((t,i)=>{const r=(S.talks||{})[t.id];
+    return `<button class="topic" data-act="openTalk" data-arg="${t.id}"><span class="tnum">${i+1}</span><span class="ico">${t.icon}</span><span class="tt"><b>${esc(t.title)}</b><small>🕒 ${t.time} · ${esc(t.vi)}</small>
+      <div style="margin-top:5px"><span class="tag">${t.lv===1?'Dễ':'Vừa'}</span>${r?`<span class="tag done">✓ ${r.done} lần</span>`:''}</div></span></button>`;}).join('')}</div>`;
+}
+function vTalk(){
+  const t=TALKS.find(x=>x.id===SES.tid),p=P(),w=talkWho(),f=SES.flow,i=SES.ti,cur=f[i];
+  const actor=cur?talkActor(cur.who):null;
+  const adultBob=actor==='adult'?'bob':'',kidBob=actor==='kid'?'bob':'';
+  const stage=sceneHTML(`${t.scene};${w.e} 26 66 22 ${adultBob};ME 74 66 20 ${kidBob}`).replace('class="stage ','class="stage talkstage ');
+  const log=f.slice(0,i).map((it,k)=>talkBubble(it,k)).join('');
+  let turn='';
+  if(!cur){
+    const r=(S.talks||{})[t.id];
+    turn=`<div class="card tturn center"><div style="font-size:3rem">🎉</div><h2>${esc(p.name)} và ${esc(w.vi)} đã hoàn thành!</h2>
+      <p class="muted" style="font-weight:700">⭐ +${SES.stars} sao · ${SES.kidLines} câu ${esc(p.name)} đã nói</p>
+      <div class="tmore"><b>💬 Nói thêm ngoài đời</b> <small class="muted">(hỏi về ngày thật của con)</small>${t.more.map((m,k)=>`<div class="tmrow"><button class="tsay" data-act="tsayMore" data-arg="${k}">🔊</button><div><b>${esc(fT(m[0]))}</b><br><small>${esc(fT(m[1]))}</small></div></div>`).join('')}</div>
+      <div class="fbar" style="margin-top:14px"><button class="btn grape" data-act="talkSwap">🔄 Đổi vai, chơi lại</button><button class="btn sky" data-act="talks">📚 Chọn bài khác</button><button class="btn ghost" data-act="home">🏠 Trang chính</button></div></div>`;
+  }else{
+    const nm=actor==='kid'?p.name:cap1(w.vi),av=actor==='kid'?p.avatar:w.e;
+    const k=SES.spk,r=k&&k.res,stars=r?starsFor(r.pct):0;
+    let body;
+    if(cur.ch&&!cur.en){
+      body=`<p class="tprompt">${actor==='kid'?'Con chọn câu trả lời rồi nói to nhé:':'Chọn câu để nói:'}</p><div class="tchoices">${cur.ch.map((c,ci)=>`<button class="tchoice" data-act="tpick" data-arg="${ci}"><span>${c[0]}</span><b>${esc(fT(c[1]))}</b>${p.showVi?`<small>${esc(fT(c[2]))}</small>`:''}</button>`).join('')}</div>`;
+    }else{
+      body=`<p class="say-text sent" style="font-size:1.6rem">${actor==='kid'&&r?marked(fT(cur.en),r.marks):esc(fT(cur.en))}</p>${p.showVi?`<p class="story-vi" style="margin-top:2px">${esc(fT(cur.vi))}</p>`:''}
+      <div class="pgnav" style="margin-top:10px"><button class="btn sky small" data-act="tsayCur">🔊 Nghe mẫu</button><button class="btn ghost small" data-act="tslowCur">🐢 Chậm</button>
+        ${actor==='kid'&&(SRClass||azOn())?`<button class="btn small ${k&&k.st==='listening'?'mic-on':''}" style="background:var(--coral)" data-act="tmic">🎤 ${esc(p.name)} nói</button>`:''}
+        <button class="btn teal small" data-act="tnext">✓ ${actor==='kid'?'Con đã nói xong':'Đã nói xong'}</button></div>
+      ${k&&k.st==='listening'?'<p class="mic-hint">🎤 Đang nghe... con nói to nhé! 👂</p>':''}${k&&k.heard?`<p class="heard">Mình nghe được: “${esc(k.heard)}”</p>`:''}${k&&k.err?`<p class="notice">${esc(k.err)}</p>`:''}
+      ${r?`<div class="spres"><div class="stars">${'⭐'.repeat(stars)}${'<span class="off">⭐</span>'.repeat(3-stars)}</div><b>${r.pct}${r.az?'/100':'%'}</b> · ${spkMsg(r.pct)}${r.az?azPanel(r):''}</div>`:''}`;
+    }
+    turn=`<div class="card tturn ${actor}"><div class="twho"><span class="tav">${av}</span> Đến lượt <b>${esc(nm)}</b>${SES.swap?` <small class="muted">(đóng vai ${cur.who==='P'?esc(cap1(w.vi)):esc(p.name)})</small>`:''}</div>${body}</div>`;
+  }
+  return `<div class="qtop"><button class="x" data-act="talks" aria-label="Quay lại">✕</button><div class="pbar"><i style="width:${Math.min(i,f.length)/f.length*100}%"></i></div><span class="chip">⭐ ${SES.stars}</span></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><div><b class="display" style="font-size:1.3rem">${t.icon} ${esc(t.title)}</b> <small class="muted" style="font-weight:700">${esc(t.vi)}</small></div>
+    ${cur&&i===0?`<button class="btn ghost small" data-act="talkSwap">🔄 Đổi vai</button>`:''}</div>
+  ${stage}
+  <div class="chat" id="chatlog">${log}</div>
+  ${turn}
+  <details class="card rule" style="margin-top:12px"><summary>💡 Gợi ý cho ${esc(w.vi)}</summary><p style="margin:8px 0 0;font-weight:600">${esc(t.tip)}</p>
+    <ul class="tips muted" style="font-size:.9rem"><li>Đọc phần của mình trước, để con nghe rồi mới đến lượt con. Bấm 🔊 nếu muốn nghe cách đọc chuẩn.</li><li>Con nói sai cũng không sao: nhắc lại câu đúng một cách tự nhiên thay vì sửa lỗi.</li><li>Bấm “Đổi vai” để con được đóng vai người hỏi. Đây là cách tốt nhất để con học đặt câu hỏi.</li></ul></details>`;
+}
+function talkAdvance(){
+  const f=SES.flow,cur=f[SES.ti];
+  if(talkActor(cur.who)==='kid'){SES.kidLines++;const b=SES.spk&&SES.spk.res?SES.spk.res.pct:null;addStars(b!=null&&b>=85?2:1);}
+  SES.spk=null;SES.tok++;SES.ti++;
+  if(SES.ti>=f.length){S.talks=S.talks||{};const r=S.talks[SES.tid]||{done:0};r.done++;S.talks[SES.tid]=r;addStars(3);touchStreak();sWin();confetti();}
+  save();render();
+  const el=document.getElementById('chatlog');if(el&&el.lastElementChild)el.lastElementChild.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
 /* ================== KHU VƯỜN CỦA BÉ ================== */
 const FLOWERS=['🌷','🌼','🌸','🌻','🌹','🌺'];
 function hashId(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return h;}
@@ -1864,7 +2083,7 @@ function endBubble(){
 function go(v){view=v;render();window.scrollTo(0,0);}
 function render(){
   if(!P()){$app.innerHTML=vSetup(true);bindForms();return;}
-  const map={home:vHome,topics:vTopics,flash:vFlash,quiz:vQuiz,topicdone:vTopicDone,memory:vMemory,summary:vSummary,album:vAlbum,garden:vGarden,bubble:vBubble,speak:vSpeak,words:vWords,stories:vStories,story:vStory,storyq:vStoryQ,storyend:vStoryEnd,gate:vGate,parent:vParent,edit:()=>vSetup(false)};
+  const map={home:vHome,topics:vTopics,flash:vFlash,quiz:vQuiz,topicdone:vTopicDone,memory:vMemory,summary:vSummary,album:vAlbum,talks:vTalks,talk:vTalk,garden:vGarden,bubble:vBubble,speak:vSpeak,words:vWords,stories:vStories,story:vStory,storyq:vStoryQ,storyend:vStoryEnd,gate:vGate,parent:vParent,edit:()=>vSetup(false)};
   $app.innerHTML=(map[view]||vHome)();
   bindForms();
   if(view==='quiz'){const q=SES.queue[SES.qi];if(q&&!q.played&&!SES.fb){const w=WMAP[q.id];let t=null;if(q.kind==='listen'||q.kind==='spell')t=w.en;else if(q.kind==='listensent'||q.kind==='sentmean')t=sent(w,q.ti).en;if(t){q.played=1;setTimeout(()=>say(t),250);}}}
@@ -1916,6 +2135,24 @@ const A={
     el.innerHTML=`${w.e} <b style="font-size:1.2rem">${esc(w.en)}</b> <span class="ipa">${esc(w.ipa)}</span><br><span style="color:#9FE8DA">${esc(w.vi)}</span><br><small>${st}</small>`;
     el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(TMP.popT);TMP.popT=setTimeout(()=>el.classList.remove('on'),3500);},
   bubble(){startBubble();},
+  talks(){stopRec();SES=null;try{speechSynthesis.cancel();}catch(e){}go('talks');},
+  talkWho(k){S.talkWho=k;save();render();},
+  openTalk(id){startTalk(id,false);},
+  talkSwap(){stopRec();startTalk(SES.tid,!SES.swap);},
+  tpick(ci){const cur=SES.flow[SES.ti],c=cur.ch[+ci];cur.en=c[1];cur.vi=c[2];
+    if(c[3])SES.flow.splice(SES.ti+1,0,{who:cur.who==='P'?'C':'P',en:c[3],vi:c[4]});render();},
+  tsayCur(){say(fT(SES.flow[SES.ti].en));},
+  tslowCur(){say(fT(SES.flow[SES.ti].en),.6);},
+  tsay(k){const it=SES.flow[+k];if(it&&it.en)say(fT(it.en));},
+  tsayMore(k){const t=TALKS.find(x=>x.id===SES.tid);say(fT(t.more[+k][0]));},
+  tmic(){if(SES.spk&&SES.spk.st==='listening')return;const ti=SES.ti,txt=fT(SES.flow[ti].en),tok=++SES.tok;
+    SES.spk={st:'listening',heard:''};render();
+    assessSpeech(txt,{onInterim:t=>{if(SES&&SES.tok===tok&&SES.ti===ti&&SES.spk){SES.spk.heard=t;const el=document.querySelector('.tturn .heard');if(el)el.textContent='Mình nghe được: “'+t+'”';else render();}},
+      onDone:o=>{if(!SES||SES.tok!==tok||SES.ti!==ti||view!=='talk')return;
+        if(o.error){SES.spk={err:spkErr(o.error)};render();return;}
+        const res=o.az||scoreSpeech(txt,o.alts);logSpeak(res.pct);save();
+        SES.spk={st:'done',res,heard:o.az?o.heard:res.heard,audio:o.audio};if(res.pct>=60)sGood();else sBad();render();}});},
+  tnext(){stopRec();talkAdvance();},
   azsay(w){say(w,.6);},
   azToggle(){AZ.on=!AZ.on;azSave();TMP.azMsg=AZ.on?'▶ Đã bật lại chấm chuyên sâu.':'⏸ Đã tạm tắt, app dùng chấm cơ bản.';render();},
   azClear(){if(!TMP.azConfirm){TMP.azConfirm=true;TMP.azMsg='<span style="color:var(--red)">Bấm "Xoá khoá" lần nữa để xoá hẳn khoá khỏi máy này.</span>';render();return;}
@@ -2043,7 +2280,7 @@ function judge(ok){
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=A[el.dataset.act];if(f){e.preventDefault();f(el.dataset.arg,el);}});
 
 /* time tracking: only count while in an activity and tab visible */
-setInterval(()=>{if(!P()||document.hidden)return;if(['flash','quiz','memory','story','storyq','speak','bubble'].includes(view)){day().sec+=5;if(day().sec%30===0)save();}},5000);
+setInterval(()=>{if(!P()||document.hidden)return;if(['flash','quiz','memory','story','storyq','speak','bubble','talk'].includes(view)){day().sec+=5;if(day().sec%30===0)save();}},5000);
 
 function confetti(){const set=['⭐','🎉','✨','🌟',P().avatar];for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cf';s.textContent=pick(set);
   s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.8+Math.random()*1.6)+'s';s.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4200);}}
